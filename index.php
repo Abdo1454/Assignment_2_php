@@ -1,43 +1,51 @@
-<?php
-session_start();
-require 'validate.php';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Store</title>
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css">
 
-    $errors = [];
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-    foreach ($validates as $validate_name => $validate_value) {
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
-        // Check if the field is empty
-        if (!isset($_POST[$validate_name]) || trim($_POST[$validate_name]) === '') {
-            $errors[$validate_name] = "You must fill $validate_name";
-            continue;
-        }
+    <a class="navbar-brand" href="#">My Store</a>
 
-        // Validate the field
-        $value = filter_input(
-            INPUT_POST,
-            $validate_name,
-            $validate_value['filter'],
-            $validate_value['my_options'] ?? 0
-        );
+    <div class="ml-auto">
+        <ul class="navbar-nav">
 
-        if ($value === false) {
-            $errors[$validate_name] = $validate_value['error'];
-        }
-    }
+            <li class="nav-item">
+                <a class="nav-link" href="index.php">Home</a>
+            </li>
 
-    // If there are errors
-    if (!empty($errors)) {
-        $_SESSION['errors'] = $errors;
-        header("Location: createForm.php");
-        exit();
-    }
+            <li class="nav-item">
+                <a class="nav-link" href="products.php">All Products</a>
+            </li>
 
-    // Store username in session
-    $_SESSION['username'] = $_POST['username'];
+            <li class="nav-item">
+                <a class="nav-link" href="account.php">Account</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="logout.php">Logout</a>
+            </li>
 
-    // Redirect to welcome page
-    header("Location: welcome.php");
-    exit();
-}
+        </ul>
+    </div>
+
+</nav>
+
+<header class="hero">
+
+    <div class="overlay">
+        <h1>Welcome To Our Store</h1>
+    </div>
+
+</header>
+
+</body>
+</html>
